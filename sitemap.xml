@@ -4,12 +4,32 @@
     <loc>https://browsercache-leeren.de/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://browsercache-leeren.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsercache-leeren.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://browsercache-leeren.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://browsercache-leeren.de/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://browsercache-leeren.de/"/>
   </url>
   <url>
     <loc>https://browsercache-leeren.de/en/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://browsercache-leeren.de/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://browsercache-leeren.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://browsercache-leeren.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://browsercache-leeren.de/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsercache-leeren.de/"/>
+  </url>
+  <url>
+    <loc>https://browsercache-leeren.de/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsercache-leeren.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsercache-leeren.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://browsercache-leeren.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://browsercache-leeren.de/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://browsercache-leeren.de/"/>
+  </url>
+  <url>
+    <loc>https://browsercache-leeren.de/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://browsercache-leeren.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://browsercache-leeren.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://browsercache-leeren.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://browsercache-leeren.de/zh-tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://browsercache-leeren.de/"/>
   </url>
   <url>

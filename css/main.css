@@ -97,6 +97,17 @@ code {
 .site-header .lang { margin: 0 0 6px; text-align: right; font-size: .9375rem; font-weight: 400; }
 .site-header .lang a { display: inline-block; padding: 5px 0; color: #fff; text-decoration: underline; }
 .site-header .lang a:hover, .site-header .lang a:focus { color: #fff; text-decoration: none; }
+.site-header .lang a + a { margin-left: 14px; }
+
+/* Chinesische Seiten: Systemschriften (Fira Sans enthält keine CJK-Zeichen) */
+:lang(zh-CN), :lang(zh-CN) body, :lang(zh-CN) .site-header h1 {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', 'Fira Sans', sans-serif;
+}
+:lang(zh-TW), :lang(zh-TW) body, :lang(zh-TW) .site-header h1 {
+    font-family: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Source Han Sans TC', 'Fira Sans', sans-serif;
+}
+:lang(zh) .site-header h1, :lang(zh) .os-block h3 { letter-spacing: 0; }
+:lang(zh) .site-header h1 { font-weight: 400; }
 .site-header :focus { outline-color: #fff; }
 
 main.wrap { padding-top: 28px; padding-bottom: 40px; }
@@ -237,7 +248,7 @@ kbd {
 /* ---------- Fußbereich ---------- */
 .site-footer { background: #e8eef4; border-top: 1px solid #d5dde5; padding: 22px 0 26px; font-size: 0.9375rem; }
 .site-footer p { margin: 0 0 6px; }
-.footer-links a { margin-right: 22px; }
+.footer-links a { display: inline-block; margin-right: 22px; padding: 3px 0; }
 
 @media (max-width: 640px) {
     body { font-size: 1rem; }

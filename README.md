@@ -2,7 +2,7 @@
 
 Anleitungen, um den Browsercache zu leeren – für Chrome, Edge, Firefox, Safari, Opera, Brave, Vivaldi, Samsung Internet und Internet Explorer (6–11), jeweils abhängig von Browserversion und Betriebssystem.
 
-Die Seite ist komplett statisch: HTML, CSS und ein wenig ES5-JavaScript, kein Build-Schritt auf dem Server, keine Abhängigkeiten. Es gibt eine deutsche (`/`) und eine englische Version (`/en/`).
+Die Seite ist komplett statisch: HTML, CSS und ein wenig ES5-JavaScript, kein Build-Schritt auf dem Server, keine Abhängigkeiten. Es gibt eine deutsche (`/`), eine englische (`/en/`), eine vereinfacht-chinesische (`/zh/`) und eine traditionell-chinesische Version (`/zh-tw/`).
 
 ## Änderungen (November 2026)
 
@@ -14,13 +14,17 @@ Die Seite ist komplett statisch: HTML, CSS und ein wenig ES5-JavaScript, kein Bu
 - Entfernt: Affiliate-Links und Feedback-Formular.
 - URLs, SEO-Texte, Lizenz (CC BY-NC 3.0 DE), Haftungsausschluss und Footer sind unverändert.
 
-### Mehrsprachigkeit (Deutsch und Englisch)
+### Mehrsprachigkeit (Deutsch, Englisch, Chinesisch)
 - Deutsch liegt wie bisher unter `/`, die englische Version unter `/en/` (`en/index.html`). Beide haben eigene URLs, Titel, Beschreibungen, Open-Graph-Tags und strukturierte Daten.
 - Die englischen Anleitungen sind keine reine Übersetzung: Menünamen und Tastenbeschriftungen folgen den englischen Browser-Oberflächen (z. B. „Delete browsing data“, Ctrl + Shift + Del, Mac: Cmd + Shift + Delete).
 - `hreflang`-Links (`de`, `en`, `x-default`) auf beiden Startseiten und in der `sitemap.xml`. Im Header gibt es einen Sprachwechsel-Link („English“ / „Deutsch“). Es gibt bewusst keine automatische Weiterleitung nach Browsersprache.
 - Die Browser-Erkennung (`js/main.js`) wählt ihre Texte nach `<html lang>`.
 - Impressum und Datenschutzerklärung gibt es nur auf Deutsch. Die englische Seite verlinkt darauf (mit `hreflang="de"`).
-- Vorschaubilder: `images/og-image.jpg` (Deutsch) und `images/og-image-en.jpg` (Englisch).
+- Vorschaubilder: `images/og-image.jpg` (Deutsch), `og-image-en.jpg` (Englisch), `og-image-zh.jpg` (Vereinfacht) und `og-image-zh-tw.jpg` (Traditionell).
+- Chinesisch: `/zh/` (`zh-CN`, vereinfachte Schriftzeichen) und `/zh-tw/` (`zh-TW`, traditionelle Schriftzeichen, Taiwan-Begriffe). Zusätzlich zu den neun Browsern enthalten beide Seiten Anleitungen für **360 Sicherheitsbrowser, QQ-Browser, Huawei-Browser und Xiaomi-Browser**; diese vier gibt es nur auf den chinesischen Seiten.
+- Die chinesischen Seiten nutzen Systemschriften (PingFang, Microsoft YaHei/JhengHei, Noto Sans CJK), weil Fira Sans keine chinesischen Zeichen enthält.
+- Die Browser-Erkennung kennt zusätzlich QQ (`QQBrowser`/`MQQBrowser`), Huawei (`HuaweiBrowser`), Xiaomi (`MiuiBrowser`) und 360 (User-Agent-Kennung `QIHU 360SE`/`360EE` oder 360-eigene Plug-ins). Der WeChat-Browser (`MicroMessenger`) wird nicht als Browser erkannt.
+- Die Menünamen der vier chinesischen Browser sowie älterer Versionen sind teils nicht offiziell belegt und sollten von Muttersprachlern geprüft werden. Die traditionelle Fassung entsteht aus der vereinfachten (OpenCC `s2twp`) mit Nachbearbeitung.
 
 ### Design
 - Neues, mobile-first Kartendesign auf Basis von „Andreas UI“ (Primärfarbe `#3382C0`, selbst gehostete Fira Sans, helles und dunkles Farbschema über `prefers-color-scheme`).
@@ -37,11 +41,11 @@ Die Seite ist komplett statisch: HTML, CSS und ein wenig ES5-JavaScript, kein Bu
 - Kontraste mindestens 4,5:1, sichtbarer Fokus, „Zum Inhalt springen“-Link, saubere Überschriftenhierarchie (je Seite ein `h1`).
 - Reflow bis 320 px, Schriftgrößen in `rem`, Textabstände überschreibbar.
 - Echter Text statt per CSS erzeugter Inhalte, Hinweis „(öffnet in neuem Tab)“ bei externen Links.
-- Geprüft mit axe-core (Hell/Dunkel, 1280 px und 320 px): keine Verstöße auf allen drei Seiten.
+- Geprüft mit axe-core (Hell/Dunkel, 1280 px und 320 px): keine Verstöße auf allen sechs Seiten.
 
 ### Social Media und SEO
 - Open-Graph- und Twitter-Card-Tags (`summary_large_image`) für schöne Vorschauen in LinkedIn, Facebook, WhatsApp usw.; Vorschaubild `images/og-image.jpg` (1200×630).
-- Canonical-Link je Sprache (`https://browsercache-leeren.de/` und `https://browsercache-leeren.de/en/`) und strukturierte Daten (JSON-LD, `HowTo`) auf beiden Startseiten.
+- Canonical-Link je Sprache (`/`, `/en/`, `/zh/`, `/zh-tw/`) und strukturierte Daten (JSON-LD, `HowTo`) auf allen Startseiten.
 - `sitemap.xml` (mit Sprachalternativen) und `robots.txt` (verweist auf die Sitemap).
 - Die Seiten Impressum und Datenschutz haben keine Social-Tags.
 
@@ -59,7 +63,7 @@ Motiv: weißer Mülleimer auf blauem Verlauf (Andreas-UI-Blau). Das Icon wird mi
 | `images/icons/mstile-150x150.png` + `browserconfig.xml` | Windows-Kachel (IE 11 / Edge Legacy) |
 | `site.webmanifest` | Web-App-Manifest mit Name, Farben und Icons |
 
-Eingebunden sind sie im `<head>` aller Seiten (`index.html`, `en/index.html`, `impressum.html`, `datenschutz.html`) zusammen mit `theme-color` (`#3382C0`).
+Eingebunden sind sie im `<head>` aller Seiten (`index.html`, `en/index.html`, `zh/index.html`, `zh-tw/index.html`, `impressum.html`, `datenschutz.html`) zusammen mit `theme-color` (`#3382C0`).
 
 ### Datenschutz und Server
 - Matomo bleibt im Einsatz. Die Opt-out-Einbindung nutzt jetzt Fira Sans. Aus der Datenschutzerklärung wurden Kontaktformular- und CRM-Hinweise entfernt, da es beides nicht mehr gibt. Ansonsten kein inhaltlicher Eingriff in die rechtlichen Texte.
@@ -85,12 +89,18 @@ Eingebunden sind sie im `<head>` aller Seiten (`index.html`, `en/index.html`, `i
 ├── .htaccess
 ├── en/
 │   └── index.html        Englische Version
+├── zh/
+│   └── index.html        Chinesisch, vereinfacht
+├── zh-tw/
+│   └── index.html        Chinesisch, traditionell
 ├── css/main.css
 ├── js/main.js            Browser-Erkennung (ES5, de + en)
 ├── fonts/                Fira Sans (300/400/600, woff2 + woff)
 └── images/
     ├── og-image.jpg      Social-Media-Vorschaubild (Deutsch)
     ├── og-image-en.jpg   Social-Media-Vorschaubild (Englisch)
+    ├── og-image-zh.jpg   Social-Media-Vorschaubild (Chinesisch, vereinfacht)
+    ├── og-image-zh-tw.jpg  Social-Media-Vorschaubild (Chinesisch, traditionell)
     └── icons/            PNG-Icons für Geräte und Plattformen
 ```
 
@@ -105,7 +115,7 @@ Die Matomo-Einbindung ist protokoll-relativ und lädt unter `file://` nicht. Das
 
 ## Deployment
 Den Inhalt dieses Ordners auf den Webserver kopieren (Apache mit `mod_headers`, `mod_mime`). Danach:
-- Prüfen, dass `https://browsercache-leeren.de/en/` erreichbar ist, und die `sitemap.xml` bei Google Search Console und Bing Webmaster Tools einreichen.
+- Prüfen, dass `/en/`, `/zh/` und `/zh-tw/` erreichbar sind, und die `sitemap.xml` bei Google Search Console und Bing Webmaster Tools einreichen.
 - Vorschau-Caches aktualisieren: [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) und [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
 - Favicons werden von Browsern stark gecacht. Nach einem Wechsel hilft ein Hard-Reload oder ein privates Fenster zum Prüfen.
 

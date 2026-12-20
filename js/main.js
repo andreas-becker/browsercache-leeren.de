@@ -1,4 +1,4 @@
-/* browsercache-leeren.de – Browser-Erkennung als "Progressive Enhancement" (de + en).
+/* browsercache-leeren.de – Browser-Erkennung als "Progressive Enhancement" (de, en, zh-CN, zh-TW).
    Bewusst ES5 (kein let/const, keine Pfeilfunktionen), damit das Skript auch in alten Browsern läuft.
    Ohne JavaScript bleibt die Seite vollständig nutzbar: alle Anleitungen sind im HTML enthalten. */
 (function () {
@@ -30,10 +30,29 @@
             go: 'Show guide', on: ' on ',
             yourBrowser: 'Your browser', yourDevice: '\u00B7 Your device',
             ios: 'iPhone/iPad (iOS)'
+        },
+        'zh-cn': {
+            notFoundTitle: '\u672A\u80FD\u81EA\u52A8\u8BC6\u522B\u60A8\u7684\u6D4F\u89C8\u5668\u3002',
+            notFoundText: '\u8BF7\u5728\u4E0B\u65B9\u9009\u62E9\u6D4F\u89C8\u5668\u3002\u5982\u679C\u6CA1\u6709\u60A8\u7684\u6D4F\u89C8\u5668\uFF0C\u8BF7<a href="#unknown">\u544A\u8BC9\u6211</a>\u3002',
+            detectedBefore: '\u68C0\u6D4B\u5230\u60A8\u7684\u6D4F\u89C8\u5668\uFF1A', detectedAfter: '',
+            go: '\u67E5\u770B\u6559\u7A0B', on: ' \u00B7 ',
+            yourBrowser: '\u60A8\u7684\u6D4F\u89C8\u5668', yourDevice: '\u00B7 \u60A8\u7684\u8BBE\u5907',
+            ios: 'iPhone/iPad (iOS)',
+            names: { '360se': '360\u5B89\u5168\u6D4F\u89C8\u5668', qq: 'QQ\u6D4F\u89C8\u5668', huawei: '\u534E\u4E3A\u6D4F\u89C8\u5668', xiaomi: '\u5C0F\u7C73\u6D4F\u89C8\u5668' }
+        },
+        'zh-tw': {
+            notFoundTitle: '\u672A\u80FD\u81EA\u52D5\u5075\u6E2C\u60A8\u7684\u700F\u89BD\u5668\u3002',
+            notFoundText: '\u8ACB\u5728\u4E0B\u65B9\u9078\u64C7\u700F\u89BD\u5668\u3002\u5982\u679C\u6C92\u6709\u60A8\u7684\u700F\u89BD\u5668\uFF0C\u8ACB<a href="#unknown">\u544A\u8A34\u6211</a>\u3002',
+            detectedBefore: '\u5075\u6E2C\u5230\u60A8\u7684\u700F\u89BD\u5668\uFF1A', detectedAfter: '',
+            go: '\u67E5\u770B\u6559\u5B78', on: ' \u00B7 ',
+            yourBrowser: '\u60A8\u7684\u700F\u89BD\u5668', yourDevice: '\u00B7 \u60A8\u7684\u88DD\u7F6E',
+            ios: 'iPhone/iPad (iOS)',
+            names: { '360se': '360\u5B89\u5168\u700F\u89BD\u5668', qq: 'QQ\u700F\u89BD\u5668', huawei: '\u83EF\u70BA\u700F\u89BD\u5668', xiaomi: '\u5C0F\u7C73\u700F\u89BD\u5668' }
         }
     };
-    var lang = ((root && root.getAttribute('lang')) || 'de').toLowerCase().slice(0, 2);
-    var T = STRINGS[lang] || STRINGS.de;
+    // Sprache aus <html lang>: erst "zh-cn", dann "zh", sonst Deutsch
+    var langFull = ((root && root.getAttribute('lang')) || 'de').toLowerCase();
+    var T = STRINGS[langFull] || STRINGS[langFull.slice(0, 2)] || STRINGS.de;
 
     var nav = window.navigator || {};
     var ua = nav.userAgent || '';
@@ -46,8 +65,15 @@
     var NAMES = {
         chrome: 'Google Chrome', edge: 'Microsoft Edge', firefox: 'Mozilla Firefox',
         safari: 'Safari', opera: 'Opera', brave: 'Brave', vivaldi: 'Vivaldi',
-        samsung: 'Samsung Internet', ie: 'Internet Explorer'
+        samsung: 'Samsung Internet', ie: 'Internet Explorer',
+        '360se': '360 Secure Browser', qq: 'QQ Browser', huawei: 'Huawei Browser', xiaomi: 'Xiaomi Browser'
     };
+    // Landesspezifische Namen (chinesische Seiten) überschreiben die Standardnamen
+    if (T.names) {
+        for (var nk in T.names) {
+            if (Object.prototype.hasOwnProperty.call(T.names, nk)) { NAMES[nk] = T.names[nk]; }
+        }
+    }
     var OS_NAMES = {
         win: 'Windows', mac: 'macOS', linux: 'Linux', android: 'Android', ios: T.ios
     };
@@ -63,6 +89,14 @@
         return '';
     }
 
+    // 360-Browser (Windows) tragen oft keine Kennung im User-Agent, haben aber eigene Plugins
+    function is360() {
+        try {
+            var mt = nav.mimeTypes;
+            return !!(mt && (mt['application/360softmgrplugin'] || mt['application/mozilla-npqihooquicklogin']));
+        } catch (e) { return false; }
+    }
+
     function detectBrowser() {
         var v;
         // Internet Explorer (auch Kompatibilitätsansicht über die Trident-Version)
@@ -71,6 +105,18 @@
             var t = num(/Trident\/(\d+)/);
             if (t) { v = Math.max(v, t + 4); }
             return { id: 'ie', version: v };
+        }
+        // In-App-Browser von WeChat/QQ melden sich teils als QQ-Browser: nicht als Browser behandeln
+        if (/MicroMessenger/.test(ua)) { return null; }
+        // Chinesische Browser (nur auf den chinesischen Seiten mit Anleitung)
+        v = num(/MQQBrowser\/(\d+)/) || num(/\bQQBrowser\/(\d+)/);
+        if (v) { return { id: 'qq', version: v }; }
+        v = num(/HuaweiBrowser\/(\d+)/);
+        if (v) { return { id: 'huawei', version: v }; }
+        v = num(/MiuiBrowser\/(\d+)/);
+        if (v) { return { id: 'xiaomi', version: v }; }
+        if (/QIHU 360|360SE|360EE|360 Aphone Browser/.test(ua) || is360()) {
+            return { id: '360se', version: 0 };
         }
         // Edge Legacy (EdgeHTML) trägt "Edge/", Chromium-Edge "Edg/", "EdgA/", "EdgiOS/"
         v = num(/Edge\/(\d+)/);
